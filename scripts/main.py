@@ -1,5 +1,6 @@
 # This is what runs all our stuff 
 # This show data we have other files that draw and calculate stuff this just runs everything
+import pandas as pd
 
 import cleaning
 
@@ -46,7 +47,15 @@ screening_file = "../PCOS_data_screening.csv"
 uncleaned_file = "../PCOS_data_without_infertility.csv"
 
 # Only for if the screening and cleaned file don't exsist; otherwise unneccary
+# cleaning.show_data_shape(cleaned_file, uncleaned_file)
+# df_clean, df_screening = cleaning.clean_data(uncleaned_file, cleaned_file, screening_file, cols_to_drop)
+
+# Shows the cleaned data and the specific screening data shapes
 cleaning.show_data_shape(cleaned_file, uncleaned_file)
-df_clean, df_screening = cleaning.clean_data(uncleaned_file, cleaned_file, screening_file, cols_to_drop)
-cleaning.show_data_shape(cleaned_file, uncleaned_file)
+cleaning.show_data_shape(screening_file, uncleaned_file)
+
+# This is the same data frame object the clean_data() fn makes however when the clean file exists there's no point in
+# running the script, so use this instead
+df_screening = pd.read_csv(screening_file)
+# These are the split columns
 X_tr, X_te, y_train, y_test, prep = cleaning.split_data(df_screening)

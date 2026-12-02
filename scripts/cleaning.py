@@ -43,6 +43,20 @@ def change_bad_values(df):
 
     return df
 
+def recompute_missing_ratios(df):
+    """Recompute BMI, Waist:Hip Ratio, and FSH/LH where missing."""
+    if "BMI" in df.columns and "Weight (Kg)" in df.columns and "Height(Cm)" in df.columns:
+        df["BMI"] = df["BMI"].fillna(df["Weight (Kg)"] / ((df["Height(Cm)"] / 100.0) ** 2))
+    if "Waist:Hip Ratio" in df.columns and "Waist(inch)" in df.columns and "Hip(inch)" in df.columns:
+        df["Waist:Hip Ratio"] = df["Waist:Hip Ratio"].fillna(
+            df["Waist(inch)"] / df["Hip(inch)"].replace(0, np.nan)
+        )
+    if "FSH/LH" in df.columns and "FSH(mIU/mL)" in df.columns and "LH(mIU/mL)" in df.columns:
+        df["FSH/LH"] = df["FSH/LH"].fillna(
+            df["FSH(mIU/mL)"] / df["LH(mIU/mL)"].replace(0, np.nan)
+        )
+    return df
+
 
 def remove_picked_columns(df, columns_to_drop):
     """Remove user-specified columns to drop (e.g., for the screening dataset)."""
@@ -64,16 +78,7 @@ def clean_data(input_file, output_cleaned, output_screening, columns_to_drop):
     df = change_bad_values(df)
 
     # 4. Recompute BMI, Waist:Hip Ratio, and FSH/LH where missing
-    if "BMI" in df.columns and "Weight (Kg)" in df.columns and "Height(Cm)" in df.columns:
-        df["BMI"] = df["BMI"].fillna(df["Weight (Kg)"] / ((df["Height(Cm)"] / 100.0) ** 2))
-    if "Waist:Hip Ratio" in df.columns and "Waist(inch)" in df.columns and "Hip(inch)" in df.columns:
-        df["Waist:Hip Ratio"] = df["Waist:Hip Ratio"].fillna(
-            df["Waist(inch)"] / df["Hip(inch)"].replace(0, np.nan)
-        )
-    if "FSH/LH" in df.columns and "FSH(mIU/mL)" in df.columns and "LH(mIU/mL)" in df.columns:
-        df["FSH/LH"] = df["FSH/LH"].fillna(
-            df["FSH(mIU/mL)"] / df["LH(mIU/mL)"].replace(0, np.nan)
-        )
+    df = recompute_missing_ratios(df)
 
     # 5. Fill remaining missing values with column median (or mode for non-numeric)
     for col in df.columns:

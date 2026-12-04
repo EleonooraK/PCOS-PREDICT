@@ -1,13 +1,7 @@
 # This script cleans the data, generates a screening subset, and prepares data for machine learning
 import pandas as pd
 import numpy as np
-from IPython.display import display
-
-# Machine learning imports
 from sklearn.model_selection import train_test_split
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
-
 
 def show_data_shape(clean_file, unclean_file):
     """Load the cleaned table if it already exists; otherwise load the raw file for inspection."""
@@ -19,7 +13,6 @@ def show_data_shape(clean_file, unclean_file):
 
     print("Shape:", df_show.shape)
     print("Columns (", len(df_show.columns), "):", df_show.columns.tolist())
-    display(df_show.head())
 
 
 def change_bad_values(df):
@@ -27,10 +20,16 @@ def change_bad_values(df):
     bad_tokens = {"", "na", "n/a", "nan", "null", "none", "#name?", "#value!", "?"}
 
     cat_or_binary_cols = {
+        "Blood Group",
         "Cycle(R/I)",
+        "Pregnant(Y/N)",
         "Weight gain(Y/N)",
         "hair growth(Y/N)",
         "Skin darkening (Y/N)",
+        "Hair loss(Y/N)",
+        "Pimples(Y/N)",
+        "Fast food (Y/N)",
+        "Reg.Exercise(Y/N)",
         "PCOS (Y/N)",
     }
 
@@ -80,19 +79,9 @@ def clean_data(input_file, output_cleaned, output_screening, columns_to_drop):
     # 4. Recompute BMI, Waist:Hip Ratio, and FSH/LH where missing
     df = recompute_missing_ratios(df)
 
-    # 5. Fill remaining missing values with column median (or mode for non-numeric)
-    for col in df.columns:
-        if df[col].isna().any():
-            if pd.api.types.is_numeric_dtype(df[col]):
-                df[col] = df[col].fillna(df[col].median())
-            else:
-                mode_val = df[col].mode()
-                if not mode_val.empty:
-                    df[col] = df[col].fillna(mode_val[0])
-
     # Save fully cleaned dataset
     df.to_csv(output_cleaned, index=False)
-    print("Saved main cleaned dataset:", output_cleaned, "| Shape:", df.shape, "| Missing:", int(df.isna().sum().sum()))
+    print("Saved main cleaned dataset:", output_cleaned, "| Shape:", df.shape)
 
     # 6. Create and save the screening subset using remove_picked_columns()
     df_clean = df.copy()
@@ -104,30 +93,42 @@ def clean_data(input_file, output_cleaned, output_screening, columns_to_drop):
     print("Dropped columns (", len(existing_drops), "):", existing_drops)
     print("Screening shape:", df_screening.shape)
     print("Kept columns (", len(df_screening.columns), "):", df_screening.columns.tolist())
-    display(df_screening.head())
 
     return df, df_screening
 
-
 def split_data(df_screening):
-    """Load or retrieve the screening dataset, split into train/test, and scale features."""
-    source_df = df_screening
-    target = "PCOS (Y/N)"
-    feature_cols = [c for c in source_df.columns if c != target]
+    """Split data into train/test sets for machine learning."""
 
-    X = source_df[feature_cols].copy()
+    source_df = df_screening.copy()
+    target = "PCOS (Y/N)"
+
+    # Remove rows without a known target
+    source_df[target] = pd.to_numeric(
+        source_df[target], errors="coerce"
+    )
+    source_df = source_df.dropna(subset=[target])
+
     y = source_df[target].astype(int)
 
+    if not set(y.unique()).issubset({0, 1}):
+        raise ValueError("PCOS target must contain only 0 and 1.")
+
+    feature_cols = [c for c in source_df.columns if c != target]
+    X = source_df[feature_cols].copy()
+
+    # Stratified train/test split
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.2, random_state=42, stratify=y
     )
 
-    # Fit scaler only on X_train to prevent leakage, then transform X_test
-    prep = Pipeline([("scaler", StandardScaler())])
-    X_tr = prep.fit_transform(X_train)
-    X_te = prep.transform(X_test)
+    print(
+        "Train shape:", X_train.shape,
+        "| PCOS share:", round(float(y_train.mean()), 3)
+    )
 
-    print("Train shape:", X_train.shape, "| PCOS share:", round(float(y_train.mean()), 3))
-    print("Test shape:", X_test.shape, "| PCOS share:", round(float(y_test.mean()), 3))
+    print(
+        "Test shape:", X_test.shape,
+        "| PCOS share:", round(float(y_test.mean()), 3)
+    )
 
-    return X_tr, X_te, y_train, y_test, prep
+    return X_train, X_test, y_train, y_test

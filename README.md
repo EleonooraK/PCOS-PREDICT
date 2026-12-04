@@ -1,6 +1,8 @@
 # PCOS-PREDICT
 
-Early, non-invasive clinical screening and risk assessment for Polycystic Ovary Syndrome (PCOS) using anthropometric, clinical, and symptom-based features.
+Investigate whether PCOS can be screened for using non-invasive clinical and patient-reported features, without requiring hormonal blood tests or ultrasound measurements as model inputs.
+
+Reasearch question: _How effectively can machine-learning models identify patients with PCOS using non-invasive features available during an initial clinical assessment?_
 
 ## Authors
 - **Eleonoora Kõrge** — Team leader, primary model training, recall optimization

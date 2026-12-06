@@ -22,16 +22,16 @@ Early detection of potential PCOS cases during initial clinical screening suppor
 **Limitations:** The dataset contains 541 records from a specific clinical source. The held-out test set contains 109 records, so performance estimates are subject to uncertainty. Logistic Regression's recall of 0.778 means that some PCOS-positive cases were still missed. The model is an introductory screening prototype, not a standalone medical diagnostic tool. Its generalizability to broader populations requires independent external validation.
 
 ## Repository Structure
- - scripts/ — Contains Python scripts for data preparation, cleaning, model training, evaluation, and visualization.
- - PCOS_data_without_infertility.csv — Original semicolon-delimited dataset containing 541 patient records and the PCOS target variable.
- - PCOS_data_cleaned.csv — Dataset after initial data cleaning and standardization.
- - PCOS_data_screening.csv — Processed dataset containing the selected non-invasive features used for model development.
- - figures/ — Contains the generated model evaluation visualizations:
-  - roc_curves.png — ROC curves comparing Logistic Regression and Random Forest.
-  - confusion_matrix.png — Logistic Regression confusion matrix.
-  - lr_feature_weights.png — Visualization of the largest Logistic Regression feature coefficients.
-  - model_metrics.png — Comparison of model performance metrics.
-- README.md — Project overview, research question, methodology, results, limitations, and reproduction instructions.
+- `scripts/` — Contains Python scripts for data cleaning, model training, evaluation, and figure generation.
+- `PCOS_data_without_infertility.csv` — Original semicolon-delimited dataset containing 541 patient records and the PCOS target variable.
+- `PCOS_data_cleaned.csv` — Dataset after initial data cleaning and standardization.
+- `PCOS_data_screening.csv` — Processed dataset containing the selected non-invasive features used for model development.
+- `figures/` — Contains the generated model evaluation visualizations:
+  - `roc_curves.png` — ROC curves comparing Logistic Regression and Random Forest.
+  - `confusion_matrix.png` — Logistic Regression confusion matrix.
+  - `lr_feature_weights.png` — Visualization of the largest Logistic Regression feature coefficients.
+  - `model_metrics.png` — Comparison of model performance metrics.
+- `README.md` — Project overview, research question, methodology, results, limitations, and reproduction instructions.
 
 ## How to Reproduce the Analysis
 1. Clone `https://github.com/EleonooraK/PCOS-PREDICT`.

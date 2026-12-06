@@ -1,5 +1,7 @@
 # PCOS-PREDICT
 
+According to the [World Health Organization (WHO)](https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome), **PCOS affects an estimated 8–13% of women of reproductive age worldwide, and up to 70% of affected women remain undiagnosed.**
+
 Investigate whether PCOS can be screened for using non-invasive clinical and patient-reported features, without requiring hormonal blood tests or ultrasound measurements as model inputs.
 
 Research question: _How effectively can machine-learning models identify patients with PCOS using non-invasive features available during an initial clinical assessment?_

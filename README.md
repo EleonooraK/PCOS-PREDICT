@@ -2,7 +2,7 @@
 
 Investigate whether PCOS can be screened for using non-invasive clinical and patient-reported features, without requiring hormonal blood tests or ultrasound measurements as model inputs.
 
-Reasearch question: _How effectively can machine-learning models identify patients with PCOS using non-invasive features available during an initial clinical assessment?_
+Research question: _How effectively can machine-learning models identify patients with PCOS using non-invasive features available during an initial clinical assessment?_
 
 ## Authors
 - **Eleonoora Kõrge** — Team leader, primary model training, recall optimization

@@ -7,7 +7,7 @@ Reasearch question: _How effectively can machine-learning models identify patien
 ## Authors
 - **Eleonoora Kõrge** — Team leader, primary model training, recall optimization
 - **Tuuli-Mia Haas (Mia)** — Poster design, data visualization, diagram design
-- **Ursula Raie** — Data cleaning, validation/testing, evaluation review
+- **Ursula Raie** — Data cleaning, preprocessing, evaluation review
 
 ## Motivation and Goal
 Early detection of potential PCOS cases during initial clinical screening supports timely follow-up, yet cases can be missed in routine review before hormone labs or pelvic ultrasound workups are ordered. Our goal is to build and evaluate an end-to-end, reproducible classification workflow using non-invasive screening features that flags potential PCOS risk while keeping model behavior transparent and easy to inspect.

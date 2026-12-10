@@ -38,4 +38,4 @@ Early detection of potential PCOS cases during initial clinical screening suppor
 ## How to Reproduce the Analysis
 1. Clone `https://github.com/EleonooraK/PCOS-PREDICT`.
 2. Install Python and required data science packages (`pandas`, `numpy`, `scikit-learn`, `matplotlib`, and any additional libraries used in the notebooks).
-3. Place `PCOS_data_without_infertility.csv` in the expected data path and run `main.py`.
+3. Place `PCOS_data_without_infertility.csv` in the expected data path and run `main.py` or other rwa data file with the same keys as the `PCOS_data_without_infertility.csv`.
